@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "AI-PLT (AI Prompt Leakage Prevention Tool)",
+  "version": "1.0.0",
+  "description": "Detects and redacts sensitive data before sending prompts to AI platforms.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://chat.openai.com/*",
+    "*://gemini.google.com/*",
+    "*://claude.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://chat.openai.com/*",
+        "*://gemini.google.com/*",
+        "*://claude.ai/*"
+      ],
+      "js": ["config.js", "detector.js", "redactor.js", "ui.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
